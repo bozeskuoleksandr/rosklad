@@ -2,7 +2,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTkPxjx5iyzax0G6o8JA9BcpXoNa3B1Hvz5WL3NfNpSu2jd9WoZZwQ8oOiL-smkhTOkTIeuzPI0B_xh/pub?output=csv";
   const className = document.body.dataset.class;
   const container = document.getElementById("schedule");
-
+  
+  const loading = document.createElement("p");
+  loading.textContent = "Завантаження розкладу...";
+  container.appendChild(loading);
+  
   fetch(sheetURL)
     .then(res => res.text())
     .then(csv => {
@@ -49,5 +53,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         container.appendChild(dayDiv);
       });
+	  loading.remove();
+    })
+	.catch(err => {
+      console.error(err);
+      loading.textContent = "Помилка завантаження розкладу";
     });
+	
 });
